@@ -1,0 +1,8 @@
+<iq:manifest xmlns:iq="http://www.garmin.com/xml/connectiq" version="3">
+ <iq:application id="24f6e818c99c4ef0adba3b62074fe8d5" type="watchface" name="@Strings.Name" entry="Daybook" launcherIcon="@Drawables.Icon" minApiLevel="3.3.0">
+ <iq:products><iq:product id="fr945lte"/></iq:products>
+ <iq:permissions><iq:uses-permission id="SensorHistory"/><iq:uses-permission id="Positioning"/></iq:permissions>
+ <iq:languages><iq:language>eng</iq:language></iq:languages>
+ <iq:barrels/>
+ </iq:application>
+</iq:manifest>

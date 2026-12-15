@@ -1,0 +1,29 @@
+# Daybook Garmin Watch Face
+
+A cursive, graph-paper watch face for the **Garmin Forerunner 945 LTE**. Daybook shows the next sunrise or sunset, date, weather, time, step progress, two activity readings, Bluetooth, notifications, and battery level.
+
+## Install
+
+1. [Download DBScript.prg](downloads/DBScript.prg?raw=true) to your computer.
+2. Connect the watch by USB and open its internal storage. On macOS, use an MTP file transfer app.
+3. Copy `DBScript.prg` into `GARMIN/APPS`. To update Daybook, replace the existing file with the same name.
+4. Disconnect the watch. From the clock, hold **UP**, select **Watch Face**, scroll to **Daybook Script**, and choose **Apply**.
+
+## Customize
+
+In the watch face menu, select **Daybook Script** and open its settings.
+
+| Setting | Options |
+| --- | --- |
+| Theme | Automatic switches to dark at sunset and light at sunrise. You can also choose Light or Dark. |
+| Left field | Heart rate by default. Choose any reading below or turn it off. |
+| Right field | Stress by default. The same choices are available on both sides. |
+| Time color | Follow theme, choose a preset, or select Custom hex and enter six digits such as `E46649`. Only the main digits and colon change. |
+
+Each field supports heart rate, stress, Body Battery, calories, distance, floors climbed, and intensity minutes. Distance follows the watch’s miles or kilometers setting.
+
+The 945 LTE displays 64 colors. Daybook uses the closest available shade for custom colors. If you use Automatic, pick a shade that works on both backgrounds.
+
+## Build from source
+
+The Connect IQ project is in [script/](script/). On macOS, install the Garmin Connect IQ SDK, the Forerunner 945 LTE device profile, and Node.js. Place your own developer key at `local.der` in the repository root, then run `sh script/build.sh`. The checks run before compilation and the build goes to `bin/DBScript.prg`.

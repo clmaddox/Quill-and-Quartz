@@ -1,0 +1,198 @@
+<?xml version="1.0" ?>
+<resources>
+	<string id="ThemeTitle">Theme</string>
+	<string id="ThemeChoice0">Automatic</string>
+	<string id="ThemeChoice1">Light</string>
+	<string id="ThemeChoice2">Dark</string>
+	<string id="MetricTitle">Right field</string>
+	<string id="MetricChoice0">Stress</string>
+	<string id="MetricChoice1">Body Battery</string>
+	<string id="MetricChoice2">Calories</string>
+	<string id="MetricChoice3">Distance</string>
+	<string id="MetricChoice4">Floors climbed</string>
+	<string id="MetricChoice5">Intensity minutes</string>
+	<string id="MetricChoice6">Heart rate</string>
+	<string id="MetricChoice7">Off</string>
+	<string id="TimeTitle">Time color</string>
+	<string id="Time0">Follow theme</string>
+	<string id="Time1">Black #000000</string>
+	<string id="Time2">Midnight #000055</string>
+	<string id="Time3">Deep blue #0000AA</string>
+	<string id="Time4">Blue #0000FF</string>
+	<string id="Time5">Pine #005500</string>
+	<string id="Time6">Dark teal #005555</string>
+	<string id="Time7">Ocean #0055AA</string>
+	<string id="Time8">Royal blue #0055FF</string>
+	<string id="Time9">Emerald #00AA00</string>
+	<string id="Time10">Sea green #00AA55</string>
+	<string id="Time11">Teal #00AAAA</string>
+	<string id="Time12">Azure #00AAFF</string>
+	<string id="Time13">Green #00FF00</string>
+	<string id="Time14">Spring green #00FF55</string>
+	<string id="Time15">Aquamarine #00FFAA</string>
+	<string id="Time16">Cyan #00FFFF</string>
+	<string id="Time17">Maroon #550000</string>
+	<string id="Time18">Plum #550055</string>
+	<string id="Time19">Indigo #5500AA</string>
+	<string id="Time20">Violet #5500FF</string>
+	<string id="Time21">Charcoal green #555500</string>
+	<string id="Time22">Dark gray #555555</string>
+	<string id="Time23">Denim #5555AA</string>
+	<string id="Time24">Cornflower #5555FF</string>
+	<string id="Time25">Leaf #55AA00</string>
+	<string id="Time26">Sage #55AA55</string>
+	<string id="Time27">Cadet blue #55AAAA</string>
+	<string id="Time28">Sky #55AAFF</string>
+	<string id="Time29">Lime #55FF00</string>
+	<string id="Time30">Bright mint #55FF55</string>
+	<string id="Time31">Mint #55FFAA</string>
+	<string id="Time32">Bright cyan #55FFFF</string>
+	<string id="Time33">Brick #AA0000</string>
+	<string id="Time34">Berry #AA0055</string>
+	<string id="Time35">Purple #AA00AA</string>
+	<string id="Time36">Orchid #AA00FF</string>
+	<string id="Time37">Brown #AA5500</string>
+	<string id="Time38">Dusty rose #AA5555</string>
+	<string id="Time39">Mauve #AA55AA</string>
+	<string id="Time40">Lavender #AA55FF</string>
+	<string id="Time41">Olive #AAAA00</string>
+	<string id="Time42">Khaki #AAAA55</string>
+	<string id="Time43">Light gray #AAAAAA</string>
+	<string id="Time44">Periwinkle #AAAAFF</string>
+	<string id="Time45">Chartreuse #AAFF00</string>
+	<string id="Time46">Pistachio #AAFF55</string>
+	<string id="Time47">Pale green #AAFFAA</string>
+	<string id="Time48">Pale cyan #AAFFFF</string>
+	<string id="Time49">Red #FF0000</string>
+	<string id="Time50">Crimson #FF0055</string>
+	<string id="Time51">Hot pink #FF00AA</string>
+	<string id="Time52">Magenta #FF00FF</string>
+	<string id="Time53">Vermilion #FF5500</string>
+	<string id="Time54">Coral #FF5555</string>
+	<string id="Time55">Rose #FF55AA</string>
+	<string id="Time56">Pink violet #FF55FF</string>
+	<string id="Time57">Amber #FFAA00</string>
+	<string id="Time58">Peach #FFAA55</string>
+	<string id="Time59">Blush #FFAAAA</string>
+	<string id="Time60">Lilac #FFAAFF</string>
+	<string id="Time61">Yellow #FFFF00</string>
+	<string id="Time62">Lemon #FFFF55</string>
+	<string id="Time63">Cream #FFFFAA</string>
+	<string id="Time64">White #FFFFFF</string>
+	<string id="CustomHex">Custom hex</string>
+	<string id="HexTitle">Custom time color (#RRGGBB)</string>
+	<properties>
+		<property id="TimeHex" type="string">0055AA</property>
+		<property id="TimeColor" type="number">0</property>
+		<property id="Theme" type="number">0</property>
+		<property id="Metric" type="number">0</property>
+		<property id="LeftMetric" type="number">6</property>
+	</properties>
+	<settings>
+		<setting propertyKey="@Properties.Theme" title="@Strings.ThemeTitle">
+			<settingConfig type="list">
+				<listEntry value="0">@Strings.ThemeChoice0</listEntry>
+				<listEntry value="1">@Strings.ThemeChoice1</listEntry>
+				<listEntry value="2">@Strings.ThemeChoice2</listEntry>
+			</settingConfig>
+		</setting>
+		<setting propertyKey="@Properties.LeftMetric" title="@Strings.LeftTitle">
+			<settingConfig type="list">
+				<listEntry value="0">@Strings.MetricChoice0</listEntry>
+				<listEntry value="1">@Strings.MetricChoice1</listEntry>
+				<listEntry value="2">@Strings.MetricChoice2</listEntry>
+				<listEntry value="3">@Strings.MetricChoice3</listEntry>
+				<listEntry value="4">@Strings.MetricChoice4</listEntry>
+				<listEntry value="5">@Strings.MetricChoice5</listEntry>
+				<listEntry value="6">@Strings.MetricChoice6</listEntry>
+				<listEntry value="7">@Strings.MetricChoice7</listEntry>
+			</settingConfig>
+		</setting>
+		<setting propertyKey="@Properties.Metric" title="@Strings.MetricTitle">
+			<settingConfig type="list">
+				<listEntry value="0">@Strings.MetricChoice0</listEntry>
+				<listEntry value="1">@Strings.MetricChoice1</listEntry>
+				<listEntry value="2">@Strings.MetricChoice2</listEntry>
+				<listEntry value="3">@Strings.MetricChoice3</listEntry>
+				<listEntry value="4">@Strings.MetricChoice4</listEntry>
+				<listEntry value="5">@Strings.MetricChoice5</listEntry>
+				<listEntry value="6">@Strings.MetricChoice6</listEntry>
+				<listEntry value="7">@Strings.MetricChoice7</listEntry>
+			</settingConfig>
+		</setting>
+		<setting propertyKey="@Properties.TimeColor" title="@Strings.TimeTitle">
+			<settingConfig type="list">
+				<listEntry value="65">@Strings.CustomHex</listEntry>
+				<listEntry value="0">@Strings.Time0</listEntry>
+				<listEntry value="1">@Strings.Time1</listEntry>
+				<listEntry value="2">@Strings.Time2</listEntry>
+				<listEntry value="3">@Strings.Time3</listEntry>
+				<listEntry value="4">@Strings.Time4</listEntry>
+				<listEntry value="5">@Strings.Time5</listEntry>
+				<listEntry value="6">@Strings.Time6</listEntry>
+				<listEntry value="7">@Strings.Time7</listEntry>
+				<listEntry value="8">@Strings.Time8</listEntry>
+				<listEntry value="9">@Strings.Time9</listEntry>
+				<listEntry value="10">@Strings.Time10</listEntry>
+				<listEntry value="11">@Strings.Time11</listEntry>
+				<listEntry value="12">@Strings.Time12</listEntry>
+				<listEntry value="13">@Strings.Time13</listEntry>
+				<listEntry value="14">@Strings.Time14</listEntry>
+				<listEntry value="15">@Strings.Time15</listEntry>
+				<listEntry value="16">@Strings.Time16</listEntry>
+				<listEntry value="17">@Strings.Time17</listEntry>
+				<listEntry value="18">@Strings.Time18</listEntry>
+				<listEntry value="19">@Strings.Time19</listEntry>
+				<listEntry value="20">@Strings.Time20</listEntry>
+				<listEntry value="21">@Strings.Time21</listEntry>
+				<listEntry value="22">@Strings.Time22</listEntry>
+				<listEntry value="23">@Strings.Time23</listEntry>
+				<listEntry value="24">@Strings.Time24</listEntry>
+				<listEntry value="25">@Strings.Time25</listEntry>
+				<listEntry value="26">@Strings.Time26</listEntry>
+				<listEntry value="27">@Strings.Time27</listEntry>
+				<listEntry value="28">@Strings.Time28</listEntry>
+				<listEntry value="29">@Strings.Time29</listEntry>
+				<listEntry value="30">@Strings.Time30</listEntry>
+				<listEntry value="31">@Strings.Time31</listEntry>
+				<listEntry value="32">@Strings.Time32</listEntry>
+				<listEntry value="33">@Strings.Time33</listEntry>
+				<listEntry value="34">@Strings.Time34</listEntry>
+				<listEntry value="35">@Strings.Time35</listEntry>
+				<listEntry value="36">@Strings.Time36</listEntry>
+				<listEntry value="37">@Strings.Time37</listEntry>
+				<listEntry value="38">@Strings.Time38</listEntry>
+				<listEntry value="39">@Strings.Time39</listEntry>
+				<listEntry value="40">@Strings.Time40</listEntry>
+				<listEntry value="41">@Strings.Time41</listEntry>
+				<listEntry value="42">@Strings.Time42</listEntry>
+				<listEntry value="43">@Strings.Time43</listEntry>
+				<listEntry value="44">@Strings.Time44</listEntry>
+				<listEntry value="45">@Strings.Time45</listEntry>
+				<listEntry value="46">@Strings.Time46</listEntry>
+				<listEntry value="47">@Strings.Time47</listEntry>
+				<listEntry value="48">@Strings.Time48</listEntry>
+				<listEntry value="49">@Strings.Time49</listEntry>
+				<listEntry value="50">@Strings.Time50</listEntry>
+				<listEntry value="51">@Strings.Time51</listEntry>
+				<listEntry value="52">@Strings.Time52</listEntry>
+				<listEntry value="53">@Strings.Time53</listEntry>
+				<listEntry value="54">@Strings.Time54</listEntry>
+				<listEntry value="55">@Strings.Time55</listEntry>
+				<listEntry value="56">@Strings.Time56</listEntry>
+				<listEntry value="57">@Strings.Time57</listEntry>
+				<listEntry value="58">@Strings.Time58</listEntry>
+				<listEntry value="59">@Strings.Time59</listEntry>
+				<listEntry value="60">@Strings.Time60</listEntry>
+				<listEntry value="61">@Strings.Time61</listEntry>
+				<listEntry value="62">@Strings.Time62</listEntry>
+				<listEntry value="63">@Strings.Time63</listEntry>
+				<listEntry value="64">@Strings.Time64</listEntry>
+			</settingConfig>
+		</setting>
+		<setting propertyKey="@Properties.TimeHex" title="@Strings.HexTitle">
+			<settingConfig type="alphaNumeric" maxLength="7" />
+		</setting>
+	</settings>
+	<string id="LeftTitle">Left field</string>
+</resources>
