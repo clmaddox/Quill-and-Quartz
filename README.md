@@ -2,6 +2,12 @@
 
 A cursive, graph-paper watch face for the **Garmin Forerunner 945 LTE**. Daybook shows the next sunrise or sunset, date, weather, time, step progress, two activity readings, Bluetooth, notifications, and battery level.
 
+| Day mode | Night mode |
+| :---: | :---: |
+| <img src="screenshots/day.png" alt="Daybook with blue cursive time on light graph paper" width="240"> | <img src="screenshots/night.png" alt="Daybook with white cursive time on dark graph paper" width="240"> |
+
+*Watch face previews with sample readings.*
+
 ## Install
 
 1. [Download DBScript.prg](downloads/DBScript.prg?raw=true) to your computer.
