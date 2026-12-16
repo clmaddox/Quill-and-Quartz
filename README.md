@@ -17,11 +17,11 @@ Designed for the **Garmin Forerunner 945 LTE**, Daybook shows the next sunrise o
 1. [Download DBScript.prg](downloads/DBScript.prg?raw=true) to your computer.
 2. Connect the watch by USB and open its internal storage. On macOS, use an MTP file transfer app.
 3. Copy `DBScript.prg` into `GARMIN/APPS`. To update Daybook, replace the existing file with the same name.
-4. Disconnect the watch. From the clock, hold **UP**, select **Watch Face**, scroll to **Daybook Script**, and choose **Apply**.
+4. Disconnect the watch. From the clock, hold **UP**, select **Watch Face**, scroll to **Daybook**, and choose **Apply**.
 
 ## Customize
 
-In the watch face menu, select **Daybook Script** and open its settings.
+In the watch face menu, select **Daybook** and open its settings.
 
 | Setting | Options |
 | --- | --- |
