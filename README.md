@@ -1,5 +1,7 @@
 # Daybook Garmin Watch Face
 
+[![Buy me a coffee](https://img.shields.io/badge/Buy_me_a_coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/clmaddox)
+
 A cursive, graph-paper watch face for the **Garmin Forerunner 945 LTE**. Daybook shows the next sunrise or sunset, date, weather, time, step progress, two activity readings, Bluetooth, notifications, and battery level.
 
 | Day mode | Night mode |
