@@ -1,14 +1,14 @@
-# Daybook Garmin Watch Face
+# Quill & Quartz
 
 [![Buy me a coffee](https://img.shields.io/badge/Buy_me_a_coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/clmaddox)
 
-Daybook brings the charm of a handwritten journal to your wrist, with flowing cursive and a subtle graph-paper backdrop.
+Quill & Quartz brings the charm of a handwritten journal to your wrist, with flowing cursive and a subtle graph-paper backdrop.
 
-Designed for the **Garmin Forerunner 945 LTE**, Daybook shows the next sunrise or sunset, date, weather, time, step progress, two activity readings, Bluetooth, notifications, and battery level.
+Designed for the **Garmin Forerunner 945 LTE**, Quill & Quartz shows the next sunrise or sunset, date, weather, time, step progress, two activity readings, Bluetooth, notifications, and battery level.
 
 | Day mode | Night mode |
 | :---: | :---: |
-| <img src="screenshots/day.png" alt="Daybook with blue cursive time on light graph paper" width="240"> | <img src="screenshots/night.png" alt="Daybook with white cursive time on dark graph paper" width="240"> |
+| <img src="screenshots/day.png" alt="Quill & Quartz with blue cursive time on light graph paper" width="240"> | <img src="screenshots/night.png" alt="Quill & Quartz with white cursive time on dark graph paper" width="240"> |
 
 *Watch face previews with sample readings.*
 
@@ -16,12 +16,12 @@ Designed for the **Garmin Forerunner 945 LTE**, Daybook shows the next sunrise o
 
 1. [Download DBScript.prg](downloads/DBScript.prg?raw=true) to your computer.
 2. Connect the watch by USB and open its internal storage. On macOS, use an MTP file transfer app.
-3. Copy `DBScript.prg` into `GARMIN/APPS`. To update Daybook, replace the existing file with the same name.
-4. Disconnect the watch. From the clock, hold **UP**, select **Watch Face**, scroll to **Daybook**, and choose **Apply**.
+3. Copy `DBScript.prg` into `GARMIN/APPS`. To update Quill & Quartz, replace the existing file with the same name.
+4. Disconnect the watch. From the clock, hold **UP**, select **Watch Face**, scroll to **Quill and Quartz**, and choose **Apply**.
 
 ## Customize
 
-In the watch face menu, select **Daybook** and open its settings.
+In the watch face menu, select **Quill and Quartz** and open its settings.
 
 | Setting | Options |
 | --- | --- |
@@ -32,7 +32,7 @@ In the watch face menu, select **Daybook** and open its settings.
 
 Each field supports heart rate, stress, Body Battery, calories, distance, floors climbed, and intensity minutes. Distance follows the watch’s miles or kilometers setting.
 
-The 945 LTE displays 64 colors. Daybook uses the closest available shade for custom colors. If you use Automatic, pick a shade that works on both backgrounds.
+The 945 LTE displays 64 colors. Quill & Quartz uses the closest available shade for custom colors. If you use Automatic, pick a shade that works on both backgrounds.
 
 ## Build from source
 
