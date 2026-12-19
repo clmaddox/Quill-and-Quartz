@@ -1,6 +1,32 @@
 <iq:manifest xmlns:iq="http://www.garmin.com/xml/connectiq" version="3">
  <iq:application id="24f6e818c99c4ef0adba3b62074fe8d5" type="watchface" name="@Strings.Name" entry="Daybook" launcherIcon="@Drawables.Icon" minApiLevel="3.3.0">
- <iq:products><iq:product id="fr945lte"/></iq:products>
+ <iq:products>
+  <iq:product id="fenix6"/>
+  <iq:product id="fenix6pro"/>
+  <iq:product id="fenix6s"/>
+  <iq:product id="fenix6spro"/>
+  <iq:product id="fenix6xpro"/>
+  <iq:product id="fenix7"/>
+  <iq:product id="fenix7pro"/>
+  <iq:product id="fenix7pronowifi"/>
+  <iq:product id="fenix7s"/>
+  <iq:product id="fenix7spro"/>
+  <iq:product id="fenix7x"/>
+  <iq:product id="fenix7xpro"/>
+  <iq:product id="fenix7xpronowifi"/>
+  <iq:product id="fr255"/>
+  <iq:product id="fr255m"/>
+  <iq:product id="fr945lte"/>
+  <iq:product id="fr955"/>
+  <iq:product id="marqadventurer"/>
+  <iq:product id="marqathlete"/>
+  <iq:product id="marqaviator"/>
+  <iq:product id="marqcaptain"/>
+  <iq:product id="marqcommander"/>
+  <iq:product id="marqdriver"/>
+  <iq:product id="marqexpedition"/>
+  <iq:product id="marqgolfer"/>
+ </iq:products>
  <iq:permissions><iq:uses-permission id="SensorHistory"/><iq:uses-permission id="Positioning"/></iq:permissions>
  <iq:languages><iq:language>eng</iq:language></iq:languages>
  <iq:barrels/>

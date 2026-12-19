@@ -1,3 +1,4 @@
+const inset=0
 const assert=require('node:assert/strict'),fs=require('node:fs')
 const src=fs.readFileSync('source/Daybook.mc','utf8')
 const recent=eval('('+src.slice(src.indexOf('function recent'),src.indexOf('function readField'))+')')
@@ -88,3 +89,32 @@ console.log('Solar theme boundaries passed')
  }
  console.log('Both fields and notification checks passed')
 }
+
+// Moving the content must move both bitmap origins and their clip windows.
+// Check against the original face in local coordinates, including edge cases.
+{
+ const calls=[]
+ let inset=0, dark=false, clockStrip=1, letters=1, art=1
+ const d={
+  setClip:(x,y,w,h)=>calls.push(['clip',x-inset,y-inset,w,h]),
+  drawBitmap:(x,y,b)=>calls.push(['bitmap',x-inset,y-inset,b]),
+  clearClip:()=>{}
+ }
+ const extract=(name,end)=>eval('('+src.slice(src.indexOf('function '+name+'('),src.indexOf(end,src.indexOf('function '+name+'(')))
+   .replaceAll('(n/8).toNumber()','Math.floor(n/8)')+')')
+ const digit=extract('digit','// Pre-rendered')
+ const symbol=extract('symbol','function sky')
+ const arcPart=extract('arcPart','function symbol')
+ for(const diameter of [240,260,280]){
+  inset=(diameter-240)/2
+  digit(49,110,2)
+  symbol(53,146,186)
+  arcPart(32,101,1)
+  assert.deepEqual(calls.splice(0),[
+   ['clip',23,80,52,60],['bitmap',-81,80,1],
+   ['clip',135,175,22,22],['bitmap',25,-101,1],
+   ['clip',32,7,69,48],['bitmap',32,-41,1]
+  ])
+ }
+}
+console.log('Bitmap placement checks passed at 240, 260 and 280 px')

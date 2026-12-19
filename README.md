@@ -4,7 +4,7 @@
 
 Quill & Quartz brings the charm of a handwritten journal to your wrist, with flowing cursive and a subtle graph-paper backdrop.
 
-Designed for the **Garmin Forerunner 945 LTE**, Quill & Quartz shows the next sunrise or sunset, date, weather, time, step progress, two activity readings, Bluetooth, notifications, and battery level.
+Quill & Quartz shows the next sunrise or sunset, date, weather, time, step progress, two activity readings, Bluetooth, notifications, and battery level.
 
 | Day mode | Night mode |
 | :---: | :---: |
@@ -12,7 +12,17 @@ Designed for the **Garmin Forerunner 945 LTE**, Quill & Quartz shows the next su
 
 *Watch face previews with sample readings.*
 
+## Compatibility
+
+The watch face supports 25 Garmin device profiles, including the Forerunner 255, 255 Music, 945 LTE, and 955, plus selected fēnix 6, fēnix 7, MARQ, quatix, tactix, and Enduro models. See the [tested profiles](COMPATIBILITY.md) for exact variants.
+
 ## Install
+
+Open [Quill & Quartz in Connect IQ](https://apps.garmin.com/apps/9fdd1cea-d967-4262-9e74-2f93ca4f5a1c) and select your watch. Garmin delivers the build for your device. Check the listing’s Compatible Devices tab for current availability.
+
+### Manual installation for the Forerunner 945 LTE only
+
+The prebuilt download below targets the 945 LTE. For other models, use Connect IQ or compile for your own device.
 
 1. [Download DBScript.prg](downloads/DBScript.prg?raw=true) to your computer.
 2. Connect the watch by USB and open its internal storage. On macOS, use an MTP file transfer app.
@@ -32,8 +42,12 @@ In the watch face menu, select **Quill and Quartz** and open its settings.
 
 Each field supports heart rate, stress, Body Battery, calories, distance, floors climbed, and intensity minutes. Distance follows the watch’s miles or kilometers setting.
 
-The 945 LTE displays 64 colors. Quill & Quartz uses the closest available shade for custom colors. If you use Automatic, pick a shade that works on both backgrounds.
+Quill & Quartz maps custom colors to the nearest shade in its 64-color palette. If you use Automatic, pick a shade that works on both backgrounds.
 
 ## Build from source
 
-The Connect IQ project is in [script/](script/). On macOS, install the Garmin Connect IQ SDK, the Forerunner 945 LTE device profile, and Node.js. Place your own developer key at `local.der` in the repository root, then run `sh script/build.sh`. The checks run before compilation and the build goes to `bin/DBScript.prg`.
+On macOS, install the Garmin Connect IQ SDK, the desired device profiles, and Node.js. Place your developer key at `local.der` in the repository root. Set `CIQ_SDK` to the SDK directory if you want to override the active SDK. This release was tested with SDK 9.3.1.
+
+- Run `sh script/build.sh fr955` to create `bin/fr955/DBScript.prg`. Replace `fr955` with a [profile ID](COMPATIBILITY.md). The default is `fr945lte`.
+- With the simulator open, run `sh script/test-devices.sh` for all profiles or `sh script/test-devices.sh fr255 fenix7x` for a subset.
+- Run `sh script/build.sh store` with all listed profiles installed to export `bin/QuillQuartz.iq`.

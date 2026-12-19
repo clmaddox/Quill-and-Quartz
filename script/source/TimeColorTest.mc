@@ -1,7 +1,7 @@
 (:test)
 function testTimeColors(logger){
     var page=new Page();
-    var canvas=new Toybox.Graphics.BufferedBitmap({:width=>52,:height=>60});
+    var canvas=makeBuffer({:width=>52,:height=>60});
     page.d=canvas.getDc();
     for(var mode=0;mode<2;mode++){
         page.applyTheme(mode==1);

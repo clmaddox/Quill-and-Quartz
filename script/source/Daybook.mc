@@ -10,6 +10,14 @@ import Toybox.Position;
 import Toybox.ActivityMonitor;
 import Toybox.SensorHistory;
 
+// Connect IQ 4 puts buffered bitmaps in the graphics pool.
+function makeBuffer(options){
+    if(Graphics has :createBufferedBitmap){
+        return Graphics.createBufferedBitmap(options).get();
+    }
+    return new Graphics.BufferedBitmap(options);
+}
+
 class Daybook extends Application.AppBase {
     function initialize() { AppBase.initialize(); }
     function onSettingsChanged(){WatchUi.requestUpdate();}
@@ -69,6 +77,8 @@ if(key=="LeftMetric" || key=="Metric"){return [Rez.Strings.MetricChoice0,Rez.Str
 class Page extends WatchUi.WatchFace {
     var ink=0x000055, blue=0x0055aa, red=0xff0055, gold=0xffaa00, white=0xffffff;
     var d;
+    // Center the original 240 px artwork without resampling the pen strokes.
+    var inset=0;
     var letters, paper;
     var dark=false, lastRise=null, lastSet=null;
     function useNight(start,end,current){
@@ -118,7 +128,7 @@ class Page extends WatchUi.WatchFace {
         var color=clockShade(choice,3,dark);
         if(clockStrip==null){
             var clear=Graphics.COLOR_TRANSPARENT;
-            var strip=new Graphics.BufferedBitmap({:width=>520,:height=>60,
+            var strip=makeBuffer({:width=>520,:height=>60,
                 :palette=>[clear,0x555555,0xaaaaaa,0xffffff]});
             var dc=strip.getDc();
             dc.setColor(0xffffff,clear);
@@ -133,8 +143,8 @@ class Page extends WatchUi.WatchFace {
         if(clockStrip==null){
             clockStrip=WatchUi.loadResource(dark?Rez.Drawables.ClockNight:Rez.Drawables.ClockDay);
         }
-        d.setClip(x-26,y-30,52,60);
-        d.drawBitmap(x-26-n*52,y-30,clockStrip);
+        d.setClip(inset+x-26,inset+y-30,52,60);
+        d.drawBitmap(inset+x-26-n*52,inset+y-30,clockStrip);
         d.clearClip();
     }
     // Pre-rendered edge coverage keeps the small curves smooth on a 64-color screen.
@@ -149,8 +159,8 @@ class Page extends WatchUi.WatchFace {
             if(n==null){continue;}
             if(small){n+=60;}
             var left=origin+i*gap-6;
-            d.setClip(left,y-9,12,18);
-            d.drawBitmap(left-(n%12)*12,y-9-(n/12).toNumber()*18,letters);
+            d.setClip(inset+left,inset+y-9,12,18);
+            d.drawBitmap(inset+left-(n%12)*12,inset+y-9-(n/12).toNumber()*18,letters);
             d.clearClip();
         }
     }
@@ -170,13 +180,17 @@ class Page extends WatchUi.WatchFace {
         applyTheme(darkForTheme(Application.Properties.getValue("Theme"),night));
         if(dark){
             if(paper==null){paper=WatchUi.loadResource(Rez.Drawables.Paper);}
-            for(var col=0;col<240;col+=48){
-                for(var row=0;row<240;row+=48){d.drawBitmap(col,row,paper);}
+            for(var col=inset>0?-48:0;col<240+inset;col+=48){
+                for(var row=inset>0?-48:0;row<240+inset;row+=48){d.drawBitmap(inset+col,inset+row,paper);}
             }
         }else{
             d.setColor(ink,white);d.clear();
             pen(0xaaffff,1);
-            for(var line=0;line<240;line+=16){d.drawLine(line,0,line,239);d.drawLine(0,line,239,line);}
+            var edge=239+2*inset;
+            for(var line=inset%16;line<=edge;line+=16){
+                d.drawLine(line,0,line,edge);
+                d.drawLine(0,line,edge,line);
+            }
         }
         var x=0,y=0;
         if(art==null){art=WatchUi.loadResource(dark?Rez.Drawables.PenNight:Rez.Drawables.PenDay);}
@@ -216,14 +230,14 @@ class Page extends WatchUi.WatchFace {
     }
     function arcPart(left,right,band){
         if(right<=left){return;}
-        d.setClip(left,7,right-left,48);
-        d.drawBitmap(32,7-band*48,art);
+        d.setClip(inset+left,inset+7,right-left,48);
+        d.drawBitmap(inset+32,inset+7-band*48,art);
         d.clearClip();
     }
     function symbol(n,x,y){
         var col=n%8, row=(n/8).toNumber();
-        d.setClip(x-11,y-11,22,22);
-        d.drawBitmap(x-11-col*22,y-155-row*22,art);
+        d.setClip(inset+x-11,inset+y-11,22,22);
+        d.drawBitmap(inset+x-11-col*22,inset+y-155-row*22,art);
         d.clearClip();
     }
     function sky(c,night){
@@ -275,12 +289,12 @@ class Page extends WatchUi.WatchFace {
         for(var i=2;i<p.size();i+=2){
             if(p[i]<0 || p[i-2]<0){continue;}
             var a=y+p[i-1],b=y+p[i+1];
-            d.drawLine(x+p[i-2]+lean(a),a,x+p[i]+lean(b),b);
+            d.drawLine(inset+x+p[i-2]+lean(a),inset+a,inset+x+p[i]+lean(b),inset+b);
         }
     }
     function shade(x,y,w,h){
         for(var row=y;row<y+h;row++){
-            d.fillRectangle(x+lean(row),row,w,1);
+            d.fillRectangle(inset+x+lean(row),inset+row,w,1);
         }
     }
     function drawField(choice,center,value,goal,miles){
@@ -310,7 +324,7 @@ class Page extends WatchUi.WatchFace {
             label(center-10,186,whole,0.22);
             var dotX=center-9+((whole.length()*9)/2).toNumber();
             if(valid){
-                pen(ink,1);d.fillCircle(dotX,191,1);
+                pen(ink,1);d.fillCircle(inset+dotX,inset+191,1);
                 label(dotX+7,186,(tenths%10).toString(),0.22);
             }
             label(dotX+23,186,unit,0.22);
@@ -333,7 +347,7 @@ class Page extends WatchUi.WatchFace {
             symbol(51,x,186);
             if(valid){
                 var angle=(value%60)*0.104719755;
-                pen(red,2);d.drawLine(x,187,x+Math.round(5*(Math.sin(angle)+0.255*Math.cos(angle))).toNumber(),187-Math.round(5*Math.cos(angle)).toNumber());
+                pen(red,2);d.drawLine(inset+x,inset+187,inset+x+Math.round(5*(Math.sin(angle)+0.255*Math.cos(angle))).toNumber(),inset+187-Math.round(5*Math.cos(angle)).toNumber());
             }
         }else if(choice==6){
             symbol(2,x,186);
@@ -354,6 +368,7 @@ class Page extends WatchUi.WatchFace {
 
     function onUpdate(dc){
         d=dc;
+        inset=((dc.getWidth()-240)/2).toNumber();
         var settings=System.getDeviceSettings();
         var now=System.getClockTime();
         var info=ActivityMonitor.getInfo();
@@ -391,8 +406,8 @@ class Page extends WatchUi.WatchFace {
         pen(dark?ink:0x000000,1);label(75,64,day,0.22);
         var half=(day.length()*8/2).toNumber();
         var bandY=half==36?254:264;
-        d.setClip(74-half,71,half*2+2,8);
-        d.drawBitmap(50-half,71-bandY,art);
+        d.setClip(inset+74-half,inset+71,half*2+2,8);
+        d.drawBitmap(inset+50-half,inset+71-bandY,art);
         d.clearClip();
         sky(cond,night);
         pen(ink,2);label(177,64,temp,0.22);
@@ -404,7 +419,7 @@ class Page extends WatchUi.WatchFace {
         digit(87-shift,110,h%10);
         digit(151-shift,110,now.min/10);
         digit(190-shift,110,now.min%10);
-        d.fillCircle(122-shift,102,2);d.fillCircle(118-shift,121,2);
+        d.fillCircle(inset+122-shift,inset+102,2);d.fillCircle(inset+118-shift,inset+121,2);
         // Five 12-pixel interiors share a continuous 60-pixel fill.
         var validGoal=goal!=null && goal>0;
         var progress=0;
